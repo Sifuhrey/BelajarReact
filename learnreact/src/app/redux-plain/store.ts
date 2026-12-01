@@ -1,9 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
 import counterReducer from "../../features/redux-counter/counterSlice";
+import vehicleReducer from "../../features/vehicle/vehicleSlice";
 
 export const store = configureStore({
   reducer: {
-    counter: counterReducer
+    counter: counterReducer,
+    vehicle: vehicleReducer,
   },
 });
 

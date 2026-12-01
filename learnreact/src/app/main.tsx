@@ -17,39 +17,41 @@ const ReducerPage = lazy(() => import("../pages/hook/ReducerPage"));
 const HocPage = lazy(() => import("../pages/HocPage"));
 const HooksLayout = lazy(() => import("../components/HooksLayout"));
 const ReduxPage = lazy(() => import("../pages/ReduxPage"));
+const HeroPage = lazy(() => import("../pages/HeroPage"));
 
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
     <Provider store={store}>
-    <Suspense fallback=
-      {
-        <div className="flex items-center justify-center h-screen gap-4 bg-blue-300">
-          <p className=" text-3xl">Loading page…</p>
-          <div className="w-8 h-8 border-4 border-blue-500
+      <Suspense fallback=
+        {
+          <div className="flex items-center justify-center h-screen gap-4 bg-blue-300">
+            <p className=" text-3xl">Loading page…</p>
+            <div className="w-8 h-8 border-4 border-blue-500
                         border-t-transparent rounded-full 
                         animate-spin">
+            </div>
           </div>
-        </div>
 
-      }>
-      <Routes>
-        
-        <Route path="/" element={<HomePage />} />
-        <Route path="/state" element={<StatePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/props" element={<PropsPage />} />
-        <Route path="/form" element={<FormPage />} />
-        <Route path="/context" element={<ContextPage />} />
-        <Route path="/hoc" element={<HocPage />} />
-        <Route path="/redux" element={<ReduxPage />} />
-        <Route path="/hooks">
-          <Route index element={<HooksLayout />} />
-          <Route path="custom" element={<HookPage />} />
-          <Route path="memo" element={<MemoPage />} />
-          <Route path="reducer" element={<ReducerPage />} />
+        }>
+        <Routes>
+
+          <Route path="/" element={<HomePage />} />
+          <Route path="/state" element={<StatePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/props" element={<PropsPage />} />
+          <Route path="/form" element={<FormPage />} />
+          <Route path="/context" element={<ContextPage />} />
+          <Route path="/hoc" element={<HocPage />} />
+          <Route path="/redux" element={<ReduxPage />} />
+          <Route path="/hero" element={<HeroPage />} />
+          <Route path="/hooks">
+            <Route index element={<HooksLayout />} />
+            <Route path="custom" element={<HookPage />} />
+            <Route path="memo" element={<MemoPage />} />
+            <Route path="reducer" element={<ReducerPage />} />
           </Route>
-        
-      </Routes>
+
+        </Routes>
       </Suspense>
     </Provider>
   </BrowserRouter>,

@@ -38,6 +38,9 @@ function HomePage() {
             <Link to="/redux">
               <HomeCard title="Redux" description="Redux is a predictable state container for JavaScript apps. It helps you manage the state of your application in a single store, making it easier to reason about and debug." />
             </Link>
+            <Link to="/hero">
+              <HomeCard title="Hero" description="List of Mobile Legend heroes with their descriptions. the main characters in the game." />
+            </Link>
           </div>
         </section>
       </PageLayout>

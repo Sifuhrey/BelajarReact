@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import SearchForm from "../features/map/SearchForm";
 import useGeocoding from "../features/map/useGeocoding";
 import { useMapStore } from "../features/map/mapStore";
+import VehicleFilter from "../features/vehicle/VehicleFilter";
 
 
 const pages = [
@@ -17,6 +18,7 @@ const pages = [
   { path: "/hooks/reducer", title: "Reducer Page", label: "Reducer" },
   { path: "/hoc", title: "Higher Order Components", label: "HOC" },
   { path: "/redux", title: "Redux", label: "Redux" },
+  { path: "/hero", title: "Hero Page", label: "Hero" },
 ];
 
 function Header() {
@@ -36,7 +38,12 @@ function Header() {
           <SearchForm loading={loading} onSearch={handleSearch} />
         </div>
       )}
-      <nav className="flex gap-4  max-md:items-start max-md:gap-1.5">
+      {pathname === "/props" && (
+        <div className="lg:hidden text-black">
+          <VehicleFilter />
+        </div>
+      )}
+      <nav className="flex gap-4  max-md:hidden max-md:gap-1.5">
         
 
         {pages

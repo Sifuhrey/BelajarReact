@@ -1,7 +1,7 @@
 import PageLayout from "../components/PageLayout";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "../app/redux-plain/store";
-import { increment, decrement } from "../features/redux-counter/counterSlice";
+import { increment, decrement, incrementByAmount } from "../features/redux-counter/counterSlice";
 import Button from "../features/state/Button";
 
 export default function ReduxPage() {
@@ -17,6 +17,9 @@ export default function ReduxPage() {
                 </Button>
                 <Button handleClick={() => dispatch(decrement())}>
                     Decrement
+                </Button>
+                <Button handleClick={() => dispatch(incrementByAmount(5))}>
+                    Increment by 5
                 </Button>
             </div>
         </PageLayout>
