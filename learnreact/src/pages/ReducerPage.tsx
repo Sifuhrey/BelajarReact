@@ -1,9 +1,9 @@
 import { useReducer } from "react";
-import PageLayout from "../components/PageLayout";
 import TasksReducer from "../features/task/TasksReducer";
 import type { Task } from "../features/task/TaskTypes";
 import AddTask from "../features/task/AddTask";
 import TaskList from "../features/task/TaskList";
+import PageLayout from "../components/PageLayout";
 
 let nextId = 3;
 

@@ -1,11 +1,11 @@
 
-import PageLayout from "../components/PageLayout";
 import Map from "../features/map/Map";
 import useGeocoding  from "../features/map/useGeocoding";
 import { ErrorBoundary,getErrorMessage } from "react-error-boundary";
 import SearchResult from "../features/map/SearchResult";
 import { useMapStore } from "../features/map/mapStore";
 import SearchForm from "../features/map/SearchForm";
+import PageLayout from "../components/PageLayout";
 
 
 
@@ -20,7 +20,9 @@ function HookPage() {
   
 
   return (
-    <PageLayout>
+    <>
+      <PageLayout>
+
       <ErrorBoundary
         fallbackRender={({ error, resetErrorBoundary }) => (
           <div role="alert">
@@ -39,8 +41,9 @@ function HookPage() {
         <SearchResult />
         <Map location={location} />
       </ErrorBoundary>
+      </PageLayout>
         
-    </PageLayout>
+    </>
   )
 }
 
