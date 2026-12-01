@@ -3,6 +3,8 @@ import { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./Global.css";
+import { Provider } from "react-redux";
+import { store } from "./redux-plain/store";
 const HomePage = lazy(() => import("../pages/general/HomePage"));
 const StatePage = lazy(() => import("../pages/StatePage"));
 const AboutPage = lazy(() => import("../pages/general/AboutPage"));
@@ -14,9 +16,11 @@ const ContextPage = lazy(() => import("../pages/ContextPage"));
 const ReducerPage = lazy(() => import("../pages/hook/ReducerPage"));
 const HocPage = lazy(() => import("../pages/HocPage"));
 const HooksLayout = lazy(() => import("../components/HooksLayout"));
+const ReduxPage = lazy(() => import("../pages/ReduxPage"));
 
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
+    <Provider store={store}>
     <Suspense fallback=
       {
         <div className="flex items-center justify-center h-screen gap-4 bg-blue-300">
@@ -29,6 +33,7 @@ createRoot(document.getElementById("root")!).render(
 
       }>
       <Routes>
+        
         <Route path="/" element={<HomePage />} />
         <Route path="/state" element={<StatePage />} />
         <Route path="/about" element={<AboutPage />} />
@@ -36,13 +41,16 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/form" element={<FormPage />} />
         <Route path="/context" element={<ContextPage />} />
         <Route path="/hoc" element={<HocPage />} />
+        <Route path="/redux" element={<ReduxPage />} />
         <Route path="/hooks">
           <Route index element={<HooksLayout />} />
           <Route path="custom" element={<HookPage />} />
           <Route path="memo" element={<MemoPage />} />
           <Route path="reducer" element={<ReducerPage />} />
-        </Route>
+          </Route>
+        
       </Routes>
-    </Suspense>
+      </Suspense>
+    </Provider>
   </BrowserRouter>,
 );

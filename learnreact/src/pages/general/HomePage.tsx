@@ -32,6 +32,12 @@ function HomePage() {
             <Link to="/context">
               <HomeCard title="Context" description="Context provides a way to pass data through the component tree without having to pass props down manually at every level. It's useful for sharing data that can be considered global to a component tree, such as user information or theme settings." />
             </Link>
+            <Link to="/hoc">
+              <HomeCard title="HOC" description="Higher Order Components (HOCs) are functions that take a component and return a new component with additional props or behavior. HOCs are used to reuse component logic and enhance components with additional functionality." />
+            </Link>
+            <Link to="/redux">
+              <HomeCard title="Redux" description="Redux is a predictable state container for JavaScript apps. It helps you manage the state of your application in a single store, making it easier to reason about and debug." />
+            </Link>
           </div>
         </section>
       </PageLayout>

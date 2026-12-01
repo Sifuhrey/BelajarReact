@@ -1,6 +1,6 @@
-import Header from "../components/Header";
-import profilePic from "../assets/profilepic.jpg";
-import SocmedCard from "../features/social-media/SocmedCard";
+import Header from "../../components/Header";
+import profilePic from "../../assets/profilepic.jpg";
+import SocmedCard from "../../features/social-media/SocmedCard";
 
 
 

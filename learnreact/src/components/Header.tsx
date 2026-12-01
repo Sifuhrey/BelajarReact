@@ -16,6 +16,7 @@ const pages = [
   { path: "/context", title: "Context Page", label: "Context" },
   { path: "/hooks/reducer", title: "Reducer Page", label: "Reducer" },
   { path: "/hoc", title: "Higher Order Components", label: "HOC" },
+  { path: "/redux", title: "Redux", label: "Redux" },
 ];
 
 function Header() {
