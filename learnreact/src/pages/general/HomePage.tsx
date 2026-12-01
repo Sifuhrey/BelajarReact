@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import HomeCard from "../components/HomeCard";
-import PageLayout from "../components/PageLayout";
+import HomeCard from "../../components/HomeCard";
+import PageLayout from "../../components/PageLayout";
 
 function HomePage() {
   return (

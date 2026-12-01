@@ -3,15 +3,15 @@ import { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./Global.css";
-const HomePage = lazy(() => import("../pages/HomePage"));
+const HomePage = lazy(() => import("../pages/general/HomePage"));
 const StatePage = lazy(() => import("../pages/StatePage"));
-const AboutPage = lazy(() => import("../pages/AboutPage"));
+const AboutPage = lazy(() => import("../pages/general/AboutPage"));
 const PropsPage = lazy(() => import("../pages/PropsPage"));
 const FormPage = lazy(() => import("../pages/FormPage"));
-const HookPage = lazy(() => import("../pages/HookPage"));
-const MemoPage = lazy(() => import("../pages/MemoPage"));
+const HookPage = lazy(() => import("../pages/hook/HookPage"));
+const MemoPage = lazy(() => import("../pages/hook/MemoPage"));
 const ContextPage = lazy(() => import("../pages/ContextPage"));
-const ReducerPage = lazy(() => import("../pages/ReducerPage"));
+const ReducerPage = lazy(() => import("../pages/hook/ReducerPage"));
 const HocPage = lazy(() => import("../pages/HocPage"));
 const HooksLayout = lazy(() => import("../components/HooksLayout"));
 
@@ -19,13 +19,13 @@ createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
     <Suspense fallback=
       {
-      <div className="flex items-center justify-center h-screen gap-4 bg-blue-300">
+        <div className="flex items-center justify-center h-screen gap-4 bg-blue-300">
           <p className=" text-3xl">Loading page…</p>
-        <div className="w-8 h-8 border-4 border-blue-500
+          <div className="w-8 h-8 border-4 border-blue-500
                         border-t-transparent rounded-full 
                         animate-spin">
+          </div>
         </div>
-      </div>
 
       }>
       <Routes>
