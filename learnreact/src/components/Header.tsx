@@ -13,6 +13,7 @@ const pages = [
   { path: "/hook", title: "Hook Page", label: "Hook" },
   { path: "/memo", title: "Memo Page", label: "Memo" },
   { path: "/context", title: "Context Page", label: "Context" },
+  { path: "/reducer", title: "Reducer Page", label: "Reducer" },
 ];
 
 function Header() {

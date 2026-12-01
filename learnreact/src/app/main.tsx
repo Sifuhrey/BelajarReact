@@ -11,6 +11,7 @@ const FormPage = lazy(() => import("../pages/FormPage"));
 const HookPage = lazy(() => import("../pages/HookPage"));
 const MemoPage = lazy(() => import("../pages/MemoPage"));
 const ContextPage = lazy(() => import("../pages/ContextPage"));
+const ReducerPage = lazy(() => import("../pages/ReducerPage"));
 
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
@@ -34,6 +35,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/hook" element={<HookPage />} />
         <Route path="/memo" element={<MemoPage />} />
         <Route path="/context" element={<ContextPage />} />
+        <Route path="/reducer" element={<ReducerPage />} />
       </Routes>
     </Suspense>
   </BrowserRouter>,

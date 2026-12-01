@@ -35,6 +35,9 @@ function HomePage() {
             <Link to="/context">
               <HomeCard title="Context" description="Context provides a way to pass data through the component tree without having to pass props down manually at every level. It's useful for sharing data that can be considered global to a component tree, such as user information or theme settings." />
             </Link>
+            <Link to="/reducer">
+              <HomeCard title="Reducer" description="Reducers are functions that take the current state and an action, and return a new state. They are commonly used with the `useReducer` hook in React to manage complex state logic in a predictable way." />
+            </Link>
           </div>
         </section>
       </PageLayout>
