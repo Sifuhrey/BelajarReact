@@ -37,14 +37,14 @@ function ReducerPage() {
     }
     return (
         <PageLayout>
-            <div className="flex flex-col gap-2 bg-amber-200 p-2 rounded">
-            <h1 className="text-lg font-bold">Learning activity</h1>
-            <AddTask onAddTask={handleAddTask} />
-            <TaskList
-                tasks={tasks}
-                onTaskChange={handleChangeTask}
-                onTaskDelete={handleDeleteTask}
-            />
+            <div className="flex flex-col gap-2 bg-amber-200 p-2 rounded min-w-1/4">
+                <h1 className="text-lg font-bold">Learning activity</h1>
+                <AddTask onAddTask={handleAddTask} />
+                <TaskList
+                    tasks={tasks}
+                    onTaskChange={handleChangeTask}
+                    onTaskDelete={handleDeleteTask}
+                />
             </div>
         </PageLayout>
     )

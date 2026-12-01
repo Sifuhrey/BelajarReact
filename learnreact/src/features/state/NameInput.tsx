@@ -1,9 +1,12 @@
+import { memo } from "react";
+
 type NameInputProps = {
   name: string;
   onNameChange: (name: string) => void;
 };
 
 function NameInput({ name, onNameChange }: NameInputProps) {
+  console.log(`ganti nama: ${name}`);
   
   return (
     <>
@@ -18,4 +21,4 @@ function NameInput({ name, onNameChange }: NameInputProps) {
   );
 }
 
-export default NameInput;
+export default memo(NameInput);

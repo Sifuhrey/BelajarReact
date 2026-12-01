@@ -10,13 +10,18 @@ interface TaskItemProps {
 export default function TaskItem({ task, onchange, onDelete }: TaskItemProps) {
     const [isEditing, setIsEditing] = useState(false);
     const taskContent = isEditing ? (
+        <>
         <input
             value={task.text}
             onChange={(e) => onchange({ ...task, text: e.target.value })}
-        />
+            className="bg-white rounded outline-1 p-1"
+            />
+            <button onClick={() => setIsEditing(false)} className="bg-gray-300 rounded outline-1 p-1">Save</button>
+        </>
+        
     ) : (
         <>
-            {task.text}
+           {task.done ? "✓" : "✗"} {task.text}
             <button onClick={() => setIsEditing(true)} className="bg-gray-300 rounded outline-1 p-1">Edit</button>
         </>
     )

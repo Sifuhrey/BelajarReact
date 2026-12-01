@@ -6,8 +6,9 @@ interface AddTaskProps {
 
 export default function AddTask({ onAddTask }: AddTaskProps) { 
     const [text, setText] = useState("")
+    console.log("AddTask rendered")
     return (
-        <>
+        <div className="flex gap-2 ">
             <input
             placeholder="Add a new task..."
             value={text}
@@ -18,8 +19,11 @@ export default function AddTask({ onAddTask }: AddTaskProps) {
                 onClick={() => {
                     setText("")
                     onAddTask(text)
-            }}>
+                }}
+                className="bg-gray-300  rounded outline-1 p-1"
+            >
+                Add
             </button>
-        </>
+        </div>
     )
 }
