@@ -14,6 +14,7 @@ const pages = [
   { path: "/memo", title: "Memo Page", label: "Memo" },
   { path: "/context", title: "Context Page", label: "Context" },
   { path: "/reducer", title: "Reducer Page", label: "Reducer" },
+  { path: "/hoc", title: "Higher Order Components", label: "HOC" },
 ];
 
 function Header() {

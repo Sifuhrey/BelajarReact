@@ -15,6 +15,9 @@ function StateComponent() {
     setCount(count - 1);
   }, [count]);
 
+  //const decreaseAge = () => setCount((current) => current - 1);
+  //const addAge = () => setCount((current) => current + 1);
+
   function handleLike(e: React.ChangeEvent<HTMLInputElement>) {
     setLiked(e.target.checked);
   }
