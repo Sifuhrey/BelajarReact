@@ -1,5 +1,7 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
+export const HERO_PAGE_SIZE = 10;
+
 export type HeroFilters = {
   roles: string[];
   lanes: string[];
@@ -38,7 +40,7 @@ export const heroesApi = createApi({
     getPositions: builder.query<HeroPageResult, HeroFilters>({
       query: ({ roles, lanes, index }) => {
         const params = new URLSearchParams({
-          size: "10",
+          size: String(HERO_PAGE_SIZE),
           index: String(index),
           order: "desc",
           lang: "en",
