@@ -7,6 +7,7 @@ import LoadingCard from "../components/LoadingCard";
 import HeroNav from "../features/hero/HeroNav";
 import { useAppDispatch, useAppSelector } from "../app/redux-plain/hooks";
 import { selectCurrentPage,  resetPage } from "../features/hero/HeroSlicer";
+import { Link } from "react-router-dom";
 
 function HeroPage() {
     const [selectedCategories, setSelectedCategories] = useState<CategoryOption[]>([]);
@@ -54,7 +55,8 @@ function HeroPage() {
                 ) : (
                     <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-4">
                         {heroes.map((hero) => (
-                            <li
+                            <Link
+                                to={`https://liquipedia.net/mobilelegends/${encodeURIComponent(hero.name)}`}
                                 key={hero.name}
                                 className="flex items-center gap-4 rounded-lg bg-blue-400 p-4 shadow-md transition-colors hover:bg-blue-500"
                             >
@@ -64,8 +66,11 @@ function HeroPage() {
                                     loading="lazy"
                                     className="h-39 w-24 shrink-0 rounded object-cover"
                                 />
+                                <div className="flex flex-col gap-1">
+
                                 <h2 className="wrap-anywhere text-lg font-bold">{hero.name}</h2>
-                            </li>
+                                </div>
+                            </Link>
                         ))}
                     </ul>
                 )}
