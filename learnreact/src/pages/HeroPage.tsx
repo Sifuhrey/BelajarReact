@@ -46,7 +46,7 @@ function HeroPage() {
                     onChange={handleFilterChange}
                 />
                 {isLoading || (isFetching && !currentData) ? (
-                    <LoadingCard />
+                    <LoadingCard name="heroes" />
                 ) : isError ? (
                     <p className="py-8 text-center" role="alert">Error: {errorMessage}</p>
                 ) : heroes.length === 0 ? (

@@ -25,7 +25,7 @@ createRoot(document.getElementById("root")!).render(
     <Provider store={store}>
       <Suspense fallback=
         {
-          <LoadingCard />
+          <LoadingCard name="Pages" />
 
         }>
         <Routes>

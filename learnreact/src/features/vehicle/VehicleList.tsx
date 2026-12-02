@@ -32,7 +32,7 @@ function VehicleList({ country, type }: PropsCardProps) {
   return (
     <>{
       isPending ? (
-        <LoadingCard />
+        <LoadingCard name="tanks" />
       ) : isError ? (
         <div>Error: {error.message}</div>
       ) : (
