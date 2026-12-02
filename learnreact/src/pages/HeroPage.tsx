@@ -62,7 +62,7 @@ function HeroPage() {
                                     src={hero.smallmap}
                                     alt={hero.name}
                                     loading="lazy"
-                                    className="h-24 w-24 shrink-0 rounded object-cover"
+                                    className="h-36 w-24 shrink-0 rounded object-cover"
                                 />
                                 <h2 className="wrap-anywhere text-lg font-bold">{hero.name}</h2>
                             </li>
