@@ -1,10 +1,10 @@
 interface GreetingProps {
-    name: string;
+    name: string
 }
 
 // Simple component without border
 function Greeting({ name }: GreetingProps) {
-    return <h1>Hello, {name}!</h1>;
+    return <h1>Hello, {name}!</h1>
 }
 
-export default Greeting;
+export default Greeting

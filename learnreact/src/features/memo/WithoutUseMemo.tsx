@@ -1,7 +1,6 @@
-import { useState } from "react"
-import MemoExample from "./MemoExample"
-import { initialItems } from "./initialItem"
-
+import { useState } from 'react'
+import MemoExample from './MemoExample'
+import { initialItems } from './initialItem'
 
 export default function WithoutUseMemo() {
     const [count, setCount] = useState(0)
@@ -9,7 +8,6 @@ export default function WithoutUseMemo() {
 
     // Dijalankan lagi setiap kali komponen render.
     const selectedItem = items.find((item) => item.isSelected)
-    
 
     return (
         <MemoExample

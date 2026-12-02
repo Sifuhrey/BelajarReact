@@ -1,9 +1,9 @@
-import { useUser } from "../context/UserContext";
+import { useUser } from '../context/UserContext'
 
 function UserGreeting() {
-  const { userName } = useUser();
+    const { userName } = useUser()
 
-  return <p className="text-lg">Hello, {userName}!</p>;
+    return <p className="text-lg">Hello, {userName}!</p>
 }
 
-export default UserGreeting;
+export default UserGreeting

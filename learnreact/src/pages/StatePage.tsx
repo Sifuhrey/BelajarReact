@@ -1,15 +1,14 @@
-
-import PageLayout from "../components/PageLayout";
-import StateDemo from "../features/state/StateDemo";
+import PageLayout from '../components/PageLayout'
+import StateDemo from '../features/state/StateDemo'
 
 function StatePage() {
-  return (
-    <>
-      <PageLayout>
-        <StateDemo />
-      </PageLayout>
-    </>
-  );
+    return (
+        <>
+            <PageLayout>
+                <StateDemo />
+            </PageLayout>
+        </>
+    )
 }
 
-export default StatePage;
+export default StatePage

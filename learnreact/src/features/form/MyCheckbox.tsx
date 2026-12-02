@@ -1,12 +1,15 @@
-import { useField } from "formik"
+import { useField } from 'formik'
 
 type CheckboxProps = React.InputHTMLAttributes<HTMLInputElement> & {
-    name: string;
-    children: React.ReactNode;
-};
+    name: string
+    children: React.ReactNode
+}
 
 function MyCheckbox({ children, ...props }: CheckboxProps) {
-    const [field, meta] = useField({ ...props, type: 'checkbox' })
+    const [field, meta] = useField({
+        ...props,
+        type: 'checkbox',
+    })
     return (
         <div>
             <label>

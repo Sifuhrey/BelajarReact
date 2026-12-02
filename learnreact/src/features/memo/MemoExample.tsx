@@ -1,7 +1,6 @@
-
 type MemoExampleProps = {
     title: string
-    color: "red" | "green"
+    color: 'red' | 'green'
     count: number
     selectedItemId: number | undefined
     onIncrement: () => void
@@ -14,7 +13,7 @@ export default function MemoExample({
     selectedItemId,
     onIncrement,
 }: MemoExampleProps) {
-    const colorClass = color === "red" ? "bg-red-500" : "bg-green-500"
+    const colorClass = color === 'red' ? 'bg-red-500' : 'bg-green-500'
 
     return (
         <div className={`${colorClass} p-4 rounded-md`}>

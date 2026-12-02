@@ -1,6 +1,6 @@
-import UserGreeting from "./UserGreeting";
-import UserNameEditor from "./UserNameEditor";
-import UserProfile from "./UserProfile";
+import UserGreeting from './UserGreeting'
+import UserNameEditor from './UserNameEditor'
+import UserProfile from './UserProfile'
 
 export default function UserDashboard() {
     return (
@@ -9,5 +9,5 @@ export default function UserDashboard() {
             <UserGreeting />
             <UserProfile />
         </div>
-    );
+    )
 }

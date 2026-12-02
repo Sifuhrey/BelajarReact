@@ -1,23 +1,23 @@
-import { useMapStore } from "./mapStore";
+import { useMapStore } from './mapStore'
 
 export type SearchResult = {
-    place_id: number;
-    lat: string;
-    lon: string;
-    display_name: string;
-};
+    place_id: number
+    lat: string
+    lon: string
+    display_name: string
+}
 
 function SearchResult() {
-    const results = useMapStore((state) => state.results);
-    const setLocation = useMapStore((state) => state.setLocation);
+    const results = useMapStore((state) => state.results)
+    const setLocation = useMapStore((state) => state.setLocation)
 
     const handleSelect = (result: SearchResult) => {
         setLocation({
             lat: parseFloat(result.lat),
             lon: parseFloat(result.lon),
             name: result.display_name,
-        });
-    };
+        })
+    }
 
     return (
         <div className="flex w-full flex-col gap-2 m-2 rounded text-sm">
@@ -32,7 +32,7 @@ function SearchResult() {
                 </button>
             ))}
         </div>
-    );
+    )
 }
 
-export default SearchResult;
+export default SearchResult

@@ -1,16 +1,20 @@
-import PageLayout from "../components/PageLayout"
-import { Form, Formik } from "formik"
-import * as Yup from "yup"
-import MyTextInput from "../features/form/MyTextInput"
-import MySelect from "../features/form/MySelect"
-import MyCheckbox from "../features/form/MyCheckbox"
+import PageLayout from '../components/PageLayout'
+import { Form, Formik } from 'formik'
+import * as Yup from 'yup'
+import MyTextInput from '../features/form/MyTextInput'
+import MySelect from '../features/form/MySelect'
+import MyCheckbox from '../features/form/MyCheckbox'
 
 function FormPage() {
     return (
         <PageLayout>
             <Formik
                 initialValues={{
-                    firstName: '', lastName: '', email: '', acceptTerms: false, jobType: '',
+                    firstName: '',
+                    lastName: '',
+                    email: '',
+                    acceptTerms: false,
+                    jobType: '',
                 }}
                 validationSchema={Yup.object({
                     firstName: Yup.string()
@@ -24,7 +28,10 @@ function FormPage() {
                         .required('Required'),
                     acceptTerms: Yup.boolean()
                         .required('Required')
-                        .oneOf([true], 'You must accept the terms and conditions.'),
+                        .oneOf(
+                            [true],
+                            'You must accept the terms and conditions.'
+                        ),
                     jobType: Yup.string()
                         .oneOf(
                             ['designer', 'development', 'product', 'other'],
@@ -65,8 +72,16 @@ function FormPage() {
                         <option value="product">Product Manager</option>
                         <option value="other">Other</option>
                     </MySelect>
-                    <MyCheckbox name="acceptTerms">  I accept the terms and conditions</MyCheckbox>
-                    <button type="submit" className="bg-white  p-2 rounded hover:bg-green-500">Submit</button>
+                    <MyCheckbox name="acceptTerms">
+                        {' '}
+                        I accept the terms and conditions
+                    </MyCheckbox>
+                    <button
+                        type="submit"
+                        className="bg-white  p-2 rounded hover:bg-green-500"
+                    >
+                        Submit
+                    </button>
                 </Form>
             </Formik>
         </PageLayout>
