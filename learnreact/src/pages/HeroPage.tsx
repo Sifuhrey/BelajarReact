@@ -2,11 +2,16 @@ import { useState } from "react";
 import PageLayout from "../components/PageLayout";
 import HeroFilter from "../features/hero/HeroFilter";
 import type { CategoryOption } from "../features/hero/category";
-import { HERO_PAGE_SIZE, useGetPositionsQuery } from "../features/hero/HeroSlicer";
+import { HERO_PAGE_SIZE, useGetPositionsQuery } from "../features/hero/HeroApi";
+import LoadingCard from "../components/LoadingCard";
+import HeroNav from "../features/hero/HeroNav";
+import { useAppDispatch, useAppSelector } from "../app/redux-plain/hooks";
+import { selectCurrentPage,  resetPage } from "../features/hero/HeroSlicer";
 
 function HeroPage() {
     const [selectedCategories, setSelectedCategories] = useState<CategoryOption[]>([]);
-    const [currentPage, setCurrentPage] = useState(1);
+    const dispatch = useAppDispatch();
+    const currentPage = useAppSelector(selectCurrentPage);
     const roles = selectedCategories
         .filter((option) => option.queryParam === "role")
         .map((option) => option.value);
@@ -23,7 +28,7 @@ function HeroPage() {
 
     const handleFilterChange = (options: CategoryOption[]) => {
         setSelectedCategories(options);
-        setCurrentPage(1);
+        dispatch(resetPage());
     };
 
     const errorMessage = error
@@ -41,13 +46,13 @@ function HeroPage() {
                     onChange={handleFilterChange}
                 />
                 {isLoading || (isFetching && !currentData) ? (
-                    <p className="py-8 text-center" role="status">Loading heroes...</p>
+                    <LoadingCard />
                 ) : isError ? (
                     <p className="py-8 text-center" role="alert">Error: {errorMessage}</p>
                 ) : heroes.length === 0 ? (
                     <p className="py-8 text-center">No heroes found.</p>
                 ) : (
-                    <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                    <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-4">
                         {heroes.map((hero) => (
                             <li
                                 key={hero.name}
@@ -65,30 +70,7 @@ function HeroPage() {
                     </ul>
                 )}
                 {(currentPage > 1 || totalPages > 1) && (
-                    <nav
-                        className="mt-6 flex items-center justify-center gap-4"
-                        aria-label="Hero pages"
-                    >
-                        <button
-                            type="button"
-                            onClick={() => setCurrentPage((page) => page - 1)}
-                            disabled={currentPage === 1 || isFetching}
-                            className="rounded bg-blue-500 px-4 py-2 font-semibold text-white hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                            Previous
-                        </button>
-                        <span aria-live="polite">
-                            Page {currentPage}{totalPages > 0 ? ` of ${totalPages}` : ""}
-                        </span>
-                        <button
-                            type="button"
-                            onClick={() => setCurrentPage((page) => page + 1)}
-                            disabled={totalPages === 0 || currentPage >= totalPages || isFetching}
-                            className="rounded bg-blue-500 px-4 py-2 font-semibold text-white hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                            Next
-                        </button>
-                    </nav>
+                    <HeroNav totalPages={totalPages} isFetching={isFetching} />
                 )}
             </section>
         </PageLayout>

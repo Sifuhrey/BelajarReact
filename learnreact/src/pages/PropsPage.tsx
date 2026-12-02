@@ -8,13 +8,12 @@ import VehicleFilter from "../features/vehicle/VehicleFilter";
 function PropsPage() {
   const queryClient = new QueryClient();
   const { country, type } = useAppSelector((state) => state.vehicle);
-  
+
   return (
     <>
       <PageLayout>
         <div className="max-lg:hidden">
-
-        <VehicleFilter />
+          <VehicleFilter />
         </div>
         <QueryClientProvider client={queryClient}>
           <VehicleList country={country} type={type} />

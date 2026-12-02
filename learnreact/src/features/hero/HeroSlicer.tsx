@@ -1,71 +1,29 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createSlice } from "@reduxjs/toolkit";
+import type { RootState } from "../../app/redux-plain/store";
 
-export const HERO_PAGE_SIZE = 10;
-
-export type HeroFilters = {
-  roles: string[];
-  lanes: string[];
-  index: number;
+type HeroState = {
+  currentPage: number;
 };
 
-export type Hero = {
-  name: string;
-  smallmap: string;
-};
+const initialState: HeroState = { currentPage: 1 };
 
-type HeroPositionsResponse = {
-  code: number;
-  message: string;
-  data: {
-    total: number;
-    records: {
-      data: {
-        hero: {
-          data: Hero;
-        };
-      };
-    }[];
-  };
-};
-
-export type HeroPageResult = {
-  heroes: Hero[];
-  total: number;
-};
-
-export const heroesApi = createApi({
-  reducerPath: "heroesApi",
-  baseQuery: fetchBaseQuery({ baseUrl: "https://arena.rone.dev/api/heroes/" }),
-  endpoints: (builder) => ({
-    getPositions: builder.query<HeroPageResult, HeroFilters>({
-      query: ({ roles, lanes, index }) => {
-        const params = new URLSearchParams({
-          size: String(HERO_PAGE_SIZE),
-          index: String(index),
-          order: "desc",
-          lang: "en",
-        });
-
-        roles.forEach((role) => params.append("role", role));
-        lanes.forEach((lane) => params.append("lane", lane));
-
-        return `positions?${params.toString()}`;
+const heroSlice = createSlice({
+  name: "hero",
+  initialState,
+  reducers: {
+    
+    nextPage: (state) => {
+      state.currentPage += 1;
+    },
+    previousPage: (state) => {
+      state.currentPage -= 1;
       },
-      transformResponse: (response: HeroPositionsResponse): HeroPageResult => {
-        if (response.code !== 0) {
-          throw new Error(response.message || "Failed to fetch heroes");
-        }
-
-        return {
-          heroes: response.data.records.map(({ data }) => ({
-            name: data.hero.data.name,
-            smallmap: data.hero.data.smallmap,
-          })),
-          total: response.data.total,
-        };
-      },
-    }),
-  }),
+    resetPage: (state) => {
+      state.currentPage = 1;
+    }
+  },
 });
 
-export const { useGetPositionsQuery } = heroesApi;
+export const { resetPage, nextPage, previousPage } = heroSlice.actions;
+export const selectCurrentPage = (state: RootState) => state.hero.currentPage;
+export default heroSlice.reducer;

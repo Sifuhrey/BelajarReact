@@ -1,6 +1,7 @@
 import VehicleCard from "./VehicleCard";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import fetchVehicles from "./fetchVehicle";
+import LoadingCard from "../../components/LoadingCard";
 // import { Fragment } from "react";
 
 type PropsCardProps = {
@@ -31,13 +32,7 @@ function VehicleList({ country, type }: PropsCardProps) {
   return (
     <>{
       isPending ? (
-        <div className="flex items-center justify-center h-screen gap-4 bg-blue-300">
-          <p className=" text-3xl">Loading page…</p>
-          <div className="w-8 h-8 border-4 border-blue-500
-                        border-t-transparent rounded-full 
-                        animate-spin">
-          </div>
-        </div>
+        <LoadingCard />
       ) : isError ? (
         <div>Error: {error.message}</div>
       ) : (

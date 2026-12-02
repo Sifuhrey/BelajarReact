@@ -5,6 +5,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./Global.css";
 import { Provider } from "react-redux";
 import { store } from "./redux-plain/store";
+import LoadingCard from "../components/LoadingCard";
 const HomePage = lazy(() => import("../pages/general/HomePage"));
 const StatePage = lazy(() => import("../pages/StatePage"));
 const AboutPage = lazy(() => import("../pages/general/AboutPage"));
@@ -24,13 +25,7 @@ createRoot(document.getElementById("root")!).render(
     <Provider store={store}>
       <Suspense fallback=
         {
-          <div className="flex items-center justify-center h-screen gap-4 bg-blue-300">
-            <p className=" text-3xl">Loading page…</p>
-            <div className="w-8 h-8 border-4 border-blue-500
-                        border-t-transparent rounded-full 
-                        animate-spin">
-            </div>
-          </div>
+          <LoadingCard />
 
         }>
         <Routes>
