@@ -47,10 +47,10 @@ function HeroPage() {
                 />
                 {isLoading || (isFetching && !currentData) ? (
                     <LoadingCard name="heroes" />
+                ) : heroes == null ||heroes.length === 0 ? (
+                    <p className="py-8 text-center">No heroes found.</p>
                 ) : isError ? (
                     <p className="py-8 text-center" role="alert">Error: {errorMessage}</p>
-                ) : heroes.length === 0 ? (
-                    <p className="py-8 text-center">No heroes found.</p>
                 ) : (
                     <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-4">
                         {heroes.map((hero) => (
